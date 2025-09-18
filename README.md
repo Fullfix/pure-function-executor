@@ -1,0 +1,2 @@
+# pycharm-pure-functions
+ 

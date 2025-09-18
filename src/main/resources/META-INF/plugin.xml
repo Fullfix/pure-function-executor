@@ -1,0 +1,47 @@
+<!-- Plugin Configuration File. Read more: https://plugins.jetbrains.com/docs/intellij/plugin-configuration-file.html -->
+<idea-plugin>
+    <!-- Unique identifier of the plugin. It should be FQN. It cannot be changed between the plugin versions. -->
+    <id>org.pure.function.PureFunctions</id>
+
+    <!-- Public plugin name should be written in Title Case.
+         Guidelines: https://plugins.jetbrains.com/docs/marketplace/plugin-overview-page.html#plugin-name -->
+    <name>Pure Function Executor</name>
+
+    <!-- A displayed Vendor name or Organization ID displayed on the Plugins Page. -->
+    <vendor url="https://constructor.university/">Constructor University</vendor>
+
+    <!-- Description of the plugin displayed on the Plugin Page and IDE Plugin Manager.
+         Guidelines: https://plugins.jetbrains.com/docs/marketplace/plugin-overview-page.html#plugin-description -->
+    <description><![CDATA[
+Pure Function Executor lets you quickly run and validate pure Python functions without writing unit tests.
+Specify custom inputs, execute functions instantly in the background, and view results with logs, execution time, and other useful stats.
+The plugin also warns when a function might not be pure — helping you test faster with zero boilerplate.
+  ]]></description>
+
+    <!-- Product and plugin compatibility requirements.
+         Read more: https://plugins.jetbrains.com/docs/intellij/plugin-compatibility.html -->
+    <depends>com.intellij.modules.platform</depends>
+    <depends>PythonCore</depends>
+
+    <!-- Extension points defined by the plugin.
+         Read more: https://plugins.jetbrains.com/docs/intellij/plugin-extension-points.html -->
+    <extensions defaultExtensionNs="com.intellij">
+\
+    </extensions>
+    <extensions defaultExtensionNs="com.intellij">
+        <notificationGroup
+                id="PureFunctions.Notifications"
+                displayType="BALLOON"
+                isLogByDefault="true"/>
+    </extensions>
+
+    <actions>
+        <action
+                class="org.pure.function.purefunctions.OpenExecutionWindowAction"
+                id="org.pure.function.purefunctions.OpenExecutionWindowAction"
+                text="Open Execution Window"
+                description="Opens an execution window with parameter insertion and execution button">
+            <add-to-group group-id="EditorPopupMenu" anchor="first" />
+        </action>
+    </actions>
+</idea-plugin>
